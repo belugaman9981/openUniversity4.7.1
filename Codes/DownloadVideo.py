@@ -17,7 +17,11 @@ def getVideoContent(url, path):
         if response.status_code == 200:
             print("Downloading... Size: {size:.2f} mb".format(size= total / piece / 1024))
         
-    
+        with open(path, 'wb') as f:
+            for data in response.iter_content(chunk_size= piece):
+                f.write(data)
+                size + len(data)
+            
     except:
         print("Download interrupted.")
     

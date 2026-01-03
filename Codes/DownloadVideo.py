@@ -4,6 +4,22 @@ import requests as req, os, time
 
 def getVideoContent(url, path):
     # download to path
+    if not os.path.exists(path):
+        os.mkdir(path)
+        
+    start    = time.time()
+    response = req.get(url, stream=True)
+    size     = 0
+    piece    = 1024
+    total    = int(response.headers.get('content-length'))
+    
+    try:
+        if response.status_code == 200:
+            print("Downloading... Size: {size:.2f} mb".format(size= total / piece / 1024))
+        
+    
+    except:
+        print("Download interrupted.")
     
     
     
